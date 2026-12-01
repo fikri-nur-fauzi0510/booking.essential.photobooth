@@ -1,0 +1,6 @@
+{
+  "name": "Essential Photobooth",
+  "description": "Platform booking online photobooth premium untuk pernikahan, ulang tahun, dan acara spesial.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

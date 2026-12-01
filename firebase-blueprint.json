@@ -1,0 +1,250 @@
+{
+  "entities": {
+    "Package": {
+      "title": "Package",
+      "description": "Photobooth or Videobooth Spin 360 service package offered by Essential Photobooth.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "Numeric identifier of the package."
+        },
+        "cat": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Package category name (e.g., Photobooth 2R, Photobooth 4R, Videobooth Spin 360)."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Package display title."
+        },
+        "price": {
+          "type": "number",
+          "description": "Package price in IDR."
+        },
+        "duration": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Service duration label (e.g., 2 Jam)."
+        },
+        "features": {
+          "type": "array",
+          "description": "List of included features (1 to 12 items)."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the package is currently visible to customers."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last update."
+        }
+      },
+      "required": ["id", "cat", "name", "price", "duration", "features", "active", "updatedAt"]
+    },
+    "BlockedDate": {
+      "title": "BlockedDate",
+      "description": "Calendar date closed by the administrator for new bookings.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "ISO date string (YYYY-MM-DD)."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Reason why the date is closed."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the date was blocked."
+        }
+      },
+      "required": ["date", "note", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Customer photobooth reservation and payment record.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique booking code."
+        },
+        "customerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the customer who created the booking."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Customer full name."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 30,
+          "description": "Customer WhatsApp number."
+        },
+        "pkgId": {
+          "type": "integer",
+          "description": "Numeric ID of the booked package."
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Event date (YYYY-MM-DD)."
+        },
+        "time": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^[0-9]{2}:[0-9]{2}$",
+          "description": "Event start time (HH:MM)."
+        },
+        "loc": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Event venue/address."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional customer notes or theme details."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "paid", "confirmed", "done", "cancelled"],
+          "maxLength": 20,
+          "description": "Booking lifecycle status."
+        },
+        "total": {
+          "type": "number",
+          "description": "Total package price in IDR."
+        },
+        "paid": {
+          "type": "number",
+          "enum": [0.5, 1],
+          "description": "Payment fraction (0.5 for DP 50%, 1 for full payment)."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Selected payment channel name."
+        },
+        "paymentType": {
+          "type": "string",
+          "enum": ["dp", "full"],
+          "maxLength": 10,
+          "description": "Payment type (dp or full)."
+        },
+        "paymentAmount": {
+          "type": "number",
+          "description": "Nominal IDR paid by customer."
+        },
+        "paymentProofName": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Uploaded proof image filename."
+        },
+        "paymentProofDataUrl": {
+          "type": "string",
+          "maxLength": 350000,
+          "description": "Compressed base64 image data URL of payment proof."
+        },
+        "paymentRef": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Sender name or transfer reference number."
+        },
+        "paidAt": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Formatted timestamp string of payment submission."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of booking creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last booking update."
+        }
+      },
+      "required": [
+        "code",
+        "customerUid",
+        "name",
+        "phone",
+        "pkgId",
+        "date",
+        "time",
+        "loc",
+        "notes",
+        "status",
+        "total",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Administrator role registry document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Verified administrator email."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "maxLength": 20,
+          "description": "Assigned role."
+        }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/packages/{packageId}": {
+      "schema": { "$ref": "#/entities/Package" },
+      "description": "Publicly readable service package catalog; writable only by administrators."
+    },
+    "/blockedDates/{dateStr}": {
+      "schema": { "$ref": "#/entities/BlockedDate" },
+      "description": "Publicly readable dates closed by administrators; writable only by administrators."
+    },
+    "/bookings/{bookingCode}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Customer reservations isolated by customerUid or accessible to administrators."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Server-managed administrator role records."
+    }
+  }
+}

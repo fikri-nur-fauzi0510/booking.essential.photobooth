@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Essential Photobooth — Booking Online</title>
+<style>
+:root{--gold:#c9a227;--gold2:#b08d1e;--dark:#0f172a;--ink:#1e293b;--bg:#f8fafc;--line:#e2e8f0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.serif{font-family:Georgia,'Times New Roman',serif}
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:var(--dark);display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;flex-wrap:wrap;gap:10px}
+.logo{color:#fff;font-size:1.15rem}
+nav a{color:#cbd5e1;text-decoration:none;margin-left:20px;font-size:.92rem;cursor:pointer}
+nav a:hover{color:var(--gold)}
+.btn{display:inline-block;border:none;cursor:pointer;font-family:inherit;border-radius:10px;padding:11px 22px;font-size:.95rem;font-weight:600;transition:.15s;text-decoration:none}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:var(--gold2)}
+.btn-dark{background:var(--dark);color:#fff}
+.btn-outline{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn-outline:hover{border-color:var(--dark)}
+.btn-danger{background:#fee2e2;color:#b91c1c}
+.btn-sm{padding:6px 12px;font-size:.8rem;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* HERO */
+.hero{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;text-align:center;padding:90px 6vw}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.15}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#94a3b8;margin:18px auto 26px;max-width:560px}
+/* SECTIONS */
+.wrap{max-width:1080px;margin:0 auto;padding:56px 5vw}
+.wrap h2{text-align:center;font-size:1.7rem;margin-bottom:6px}
+.sub{text-align:center;color:#64748b;margin-bottom:34px;font-size:.93rem}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{background:#fff;border-radius:18px;box-shadow:0 4px 24px rgba(15,23,42,.07);padding:26px}
+.card.center{text-align:center}
+.price{font-size:1.9rem;font-weight:700;color:var(--gold);margin:8px 0 2px}
+.pkg ul{list-style:none;text-align:left;font-size:.87rem;color:#475569;margin:14px 0 18px;max-width:250px;margin-left:auto;margin-right:auto}
+.pkg li{padding:4px 0}
+.pkg li::before{content:"✓ ";color:var(--gold);font-weight:700}
+.pop{position:relative;border:2px solid var(--gold)}
+.pop::after{content:"TERPOPULER";position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff;font-size:.68rem;font-weight:700;padding:3px 12px;border-radius:99px}
+.dur{color:#64748b;font-size:.85rem}
+/* PAGES */
+.page{display:none}
+.page.active{display:block}
+/* FORM */
+.field{margin-bottom:16px}
+label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:.92rem;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+/* CALENDAR */
+.cal{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-grid .dow{font-size:.72rem;color:#94a3b8;padding:4px 0}
+.cal-day{border:none;background:#fff;border-radius:8px;padding:8px 0;font-size:.85rem;cursor:pointer;font-family:inherit}
+.cal-day:hover:not(:disabled){background:#fef3c7}
+.cal-day:disabled{background:#f1f5f9;color:#cbd5e1;cursor:not-allowed;text-decoration:line-through}
+.cal-day.sel{background:var(--gold);color:#fff;font-weight:700}
+/* BADGES */
+.badge{display:inline-block;padding:4px 12px;border-radius:99px;font-size:.74rem;font-weight:600;color:#fff}
+.b-pending{background:#f59e0b}.b-paid{background:#3b82f6}.b-confirmed{background:#10b981}.b-done{background:#64748b}.b-cancelled{background:#ef4444}
+/* TABLES */
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:.75rem;color:#64748b;text-transform:uppercase;letter-spacing:.4px}
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:26px}
+.stat{background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 4px 20px rgba(15,23,42,.06)}
+.stat small{color:#64748b;font-size:.76rem}
+.stat h3{font-size:1.55rem;margin-top:4px}
+/* TABS */
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tab{padding:9px 18px;border-radius:10px;background:#fff;border:1.5px solid var(--line);cursor:pointer;font-size:.87rem;font-weight:600}
+.tab.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+/* TOAST */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--dark);color:#fff;padding:13px 26px;border-radius:12px;font-size:.9rem;transition:.3s;z-index:99;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#toast.ok{background:#059669}#toast.err{background:#dc2626}
+
+
+/* SOCIAL MEDIA DI BAWAH CARA PEMESANAN */
+.social-section{text-align:center;margin:34px auto 4px;padding:26px 20px 8px;border-top:1px solid #e2e8f0}
+.social-section h3{font-size:1.35rem;color:#0f172a;margin-bottom:7px}
+.social-section>p{font-size:.88rem;color:#64748b;margin-bottom:18px}
+.social-brand-links{display:flex;justify-content:center;align-items:stretch;gap:13px;flex-wrap:wrap}
+.social-brand{display:flex;align-items:center;justify-content:center;width:58px;height:58px;padding:8px;border:1px solid #e2e8f0;border-radius:16px;background:#fff;text-decoration:none;color:#0f172a;box-shadow:0 4px 15px rgba(15,23,42,.045);transition:transform .18s,box-shadow .18s}
+.social-brand:hover{transform:translateY(-3px);box-shadow:0 9px 22px rgba(15,23,42,.1)}
+.social-logo{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:12px;flex:0 0 42px}
+.social-logo svg{width:25px;height:25px;display:block}
+.social-brand.whatsapp .social-logo{background:#dcfce7;color:#16a34a}
+.social-brand.instagram .social-logo{background:#fce7f3;color:#db2777}
+.social-brand.tiktok .social-logo{background:#e2e8f0;color:#111827}
+@media(max-width:640px){.social-brand{width:58px;max-width:none}}
+
+/* KONTAK & KONFIRMASI */
+.confirm-contact{margin-top:22px;padding:18px;border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc}
+.confirm-contact h4{font-size:1rem;color:#0f172a;margin-bottom:6px}
+.confirm-contact p{font-size:.84rem;color:#64748b;line-height:1.55;margin-bottom:13px}
+.contact-links{display:flex;flex-wrap:wrap;gap:9px}
+.contact-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 13px;border-radius:10px;text-decoration:none;font-size:.83rem;font-weight:700;transition:.15s}
+.contact-wa{background:#dcfce7;color:#166534}
+.contact-ig{background:#fce7f3;color:#9d174d}
+.contact-tt{background:#e2e8f0;color:#0f172a}
+.contact-link:hover{filter:brightness(.96);transform:translateY(-1px)}
+.footer-contact{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:12px}
+.footer-contact a{color:#e2e8f0;text-decoration:none}
+.footer-contact a:hover{color:var(--gold)}
+
+/* FOOTER */
+footer{text-align:center;padding:26px;color:#94a3b8;font-size:.82rem;background:var(--dark);margin-top:40px}
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.6);display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
+.modal.show{display:flex}
+.modal .box{background:#fff;border-radius:18px;padding:30px;max-width:460px;width:100%}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;text-align:center;margin-top:20px}
+.step-num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--dark);color:#fff;align-items:center;justify-content:center;font-weight:700;margin-bottom:10px}
+.notice{background:#fef3c7;border:1px solid #fde68a;color:#92400e;padding:10px 14px;border-radius:10px;font-size:.85rem;margin-bottom:16px}
+
+/* ADMIN LOGIN - PREMIUM */
+.admin-login-shell{max-width:440px;margin:34px auto 10px}
+.admin-login-card{position:relative;overflow:hidden;border:1px solid #e8edf4;border-radius:24px;padding:34px;background:linear-gradient(145deg,#fff 0%,#fbfcff 100%);box-shadow:0 22px 65px rgba(15,23,42,.13)}
+.admin-login-card:before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#c9a227,#f3d477,#c9a227)}
+.admin-brand-mark{width:66px;height:66px;margin:0 auto 17px;border-radius:20px;background:linear-gradient(145deg,#0f172a,#243b5c);display:flex;align-items:center;justify-content:center;color:#f3cf65;font-size:1.8rem;box-shadow:0 10px 25px rgba(15,23,42,.2)}
+.admin-login-title{text-align:center;font-family:Georgia,serif;font-size:1.7rem;color:#0f172a}
+.admin-login-desc{text-align:center;color:#64748b;font-size:.88rem;line-height:1.6;margin:8px auto 25px;max-width:300px}
+.admin-login-card .field{margin-bottom:18px}
+.admin-login-card label{color:#334155;font-size:.84rem}
+.admin-input-wrap{position:relative}
+.admin-input-wrap input{height:48px;padding-left:42px;padding-right:48px;border-radius:12px;background:#fff}
+.admin-input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:1rem;pointer-events:none}
+.admin-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#64748b;padding:8px;cursor:pointer;border-radius:8px}
+.admin-eye:hover{background:#f1f5f9;color:#0f172a}
+.admin-login-submit{width:100%;height:49px;border-radius:12px;font-size:.96rem;letter-spacing:.2px;box-shadow:0 8px 18px rgba(201,162,39,.2)}
+.admin-login-help{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:19px;color:#94a3b8;font-size:.76rem}
+.admin-login-error{display:none;padding:11px 13px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;border-radius:10px;font-size:.82rem;margin:0 0 16px;line-height:1.45}
+.admin-login-error.show{display:block}
+.admin-lock-note{display:none;margin-top:13px;text-align:center;color:#b91c1c;font-size:.8rem}
+.admin-topline{display:flex;align-items:center;gap:10px;color:#64748b;font-size:.82rem;margin-bottom:16px}
+.admin-topline .online-dot{width:8px;height:8px;background:#10b981;border-radius:50%;box-shadow:0 0 0 4px #d1fae5}
+@media(max-width:640px){.admin-login-card{padding:27px 21px}.admin-login-shell{margin:20px auto}}
+
+@media(max-width:640px){.hero{padding:60px 6vw}th:nth-child(4),td:nth-child(4){display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo serif">✦ Essential Photobooth</span>
+  <div>
+    <a onclick="go('home')">Beranda</a>
+    <a onclick="go('packages')">Paket</a>
+    <a onclick="go('mybookings')">Pesanan Saya</a>
+    <a onclick="go('admin')">Admin</a>
+    <a class="btn btn-gold btn-sm" onclick="go('packages')">Booking Sekarang</a>
+  </div>
+</nav>
+
+<!-- ================= HOME ================= -->
+<section id="page-home" class="page active">
+  <div class="hero">
+    <h1 class="serif">Abadikan Momen<br><span>Berharga Anda</span></h1>
+    <p>Photobooth premium untuk pernikahan, ulang tahun & acara spesial. Pesan online, bayar DP, jadwal aman tanpa bentrok — semua dalam satu platform.</p>
+    <a class="btn btn-gold" onclick="go('packages')">Lihat Paket & Booking</a>
+  </div>
+  <div class="wrap">
+    <h2 class="serif">Kenapa Essential Photobooth?</h2>
+    <p class="sub">Kemudahan pemesanan modern untuk acara tak terlupakan</p>
+    <div class="grid3">
+      <div class="card center"><div style="font-size:2.4rem">📅</div><h4 style="margin:10px 0 6px">Jadwal Real-Time</h4><p style="color:#64748b;font-size:.88rem">Kalender ketersediaan otomatis mencegah double booking.</p></div>
+      <div class="card center"><div style="font-size:2.4rem">💳</div><h4 style="margin:10px 0 6px">Pembayaran Online</h4><p style="color:#64748b;font-size:.88rem">DP via VA, e-wallet, atau QRIS — terverifikasi otomatis.</p></div>
+      <div class="card center"><div style="font-size:2.4rem">🎞️</div><h4 style="margin:10px 0 6px">Hasil Berkualitas</h4><p style="color:#64748b;font-size:.88rem">Cetak instan berkualitas studio + softcopy resolusi tinggi.</p></div>
+    </div>
+    <h2 class="serif" style="margin-top:60px">Cara Pemesanan</h2>
+    <div class="steps">
+      <div class="card"><span class="step-num">1</span><h4>Pilih Paket & Tanggal</h4><p style="color:#64748b;font-size:.88rem">Lihat paket, cek ketersediaan tanggal acara Anda.</p></div>
+      <div class="card"><span class="step-num">2</span><h4>Bayar DP Online</h4><p style="color:#64748b;font-size:.88rem">Pembayaran aman, bukti & jadwal terkunci otomatis.</p></div>
+      <div class="card"><span class="step-num">3</span><h4>Kami Hadir di Acara</h4><p style="color:#64748b;font-size:.88rem">Tim datang sesuai jadwal, Anda tinggal berpose!</p></div>
+    </div>
+    <div class="social-section">
+      <h3 class="serif">Ikuti & Hubungi Kami</h3>
+      
+      <div class="social-brand-links">
+        <a class="social-brand whatsapp" href="https://wa.me/6281218183144" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3.2A12.5 12.5 0 0 0 5.25 22.1L3.5 28.5l6.55-1.72A12.5 12.5 0 1 0 16 3.2Zm0 22.7a10.1 10.1 0 0 1-5.15-1.4l-.37-.22-3.88 1.02 1.04-3.78-.24-.39A10.2 10.2 0 1 1 16 25.9Zm5.6-7.63c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.46-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.68-1.64-.93-2.25-.24-.59-.49-.51-.68-.52h-.58c-.2 0-.52.08-.8.37-.28.3-1.05 1.03-1.05 2.52s1.08 2.92 1.23 3.12c.15.2 2.12 3.23 5.13 4.53.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.78-.73 2.03-1.44.25-.71.25-1.32.17-1.44-.08-.13-.28-.2-.58-.35Z"/></svg>
+          </a>
+        <a class="social-brand instagram" href="https://www.instagram.com/essential_photobooth?fqnt=Z3czbWlweWhra3Bs" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.7" cy="6.5" r="1.25" fill="currentColor"/></svg>
+          </a>
+        <a class="social-brand tiktok" href="https://www.tiktok.com/@essentialphotobooth?_r=1&_t=ZS-9BhYuUALy8S" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19.6 8.2a7.1 7.1 0 0 1-4.35-1.48v8.05a6.1 6.1 0 1 1-5.28-6.04v3.13a3.02 3.02 0 1 0 2.15 2.9V2.5h3.13c.16 1.75 1.16 3.27 2.68 4.1.5.27 1.06.45 1.67.53v1.07Z"/></svg>
+          </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PACKAGES ================= -->
+<section id="page-packages" class="page">
+  <div class="wrap">
+    <h2 class="serif">Pilih Paket Anda</h2>
+    <p class="sub">Harga transparan — semua paket termasuk operator & peralatan lengkap</p>
+    <div class="grid3" id="pkgList"></div>
+  </div>
+</section>
+
+<!-- ================= BOOKING ================= -->
+<section id="page-booking" class="page">
+  <div class="wrap" style="max-width:920px">
+    <h2 class="serif" style="text-align:left">Form Booking</h2>
+    <p class="sub" style="text-align:left">Lengkapi data acara Anda di bawah ini</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px">
+      <div class="card">
+        <h4 style="margin-bottom:16px">1️⃣ Paket & Jadwal</h4>
+        <div class="field"><label>Paket</label><select id="bPkg" onchange="updTotal()"></select></div>
+        <div class="field"><label>Pilih Tanggal Acara</label><div class="cal" id="cal"></div>
+          <p id="calInfo" style="font-size:.8rem;color:#64748b;margin-top:8px">Tanggal dicoret merah = sudah penuh / diblokir.</p></div>
+        <div class="field"><label>Jam Mulai</label>
+          <select id="bTime"><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option selected>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option></select></div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column">
+        <h4 style="margin-bottom:16px">2️⃣ Detail Acara & Pelanggan</h4>
+        <div class="field"><label>Nama Lengkap</label><input id="bName" placeholder="cth: Budi Santoso"></div>
+        <div class="field"><label>No. WhatsApp</label><input id="bPhone" placeholder="cth: 0812xxxxxxx"></div>
+        <div class="field"><label>Lokasi Acara</label><input id="bLoc" placeholder="cth: Gedung Serbaguna, Jl. Merdeka No. 1"></div>
+        <div class="field"><label>Catatan (opsional)</label><textarea id="bNotes" rows="2" placeholder="Tema acara, warna backdrop, dsb."></textarea></div>
+        <div style="margin-top:auto;border-top:1.5px solid var(--line);padding-top:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <strong>Total</strong><strong class="price" id="bTotal" style="margin:0">Rp 0</strong>
+          </div>
+          <button class="btn btn-gold" id="bSubmit" style="width:100%" onclick="submitBooking()" disabled>Buat Booking</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAYMENT ================= -->
+<section id="page-payment" class="page">
+  <div class="wrap" style="max-width:560px">
+    <div class="card">
+      <h2 class="serif" style="text-align:left">Pembayaran</h2>
+      <p style="color:#64748b;font-size:.88rem;margin:6px 0 18px">Demo — klik tombol untuk mensimulasikan hasil pembayaran.</p>
+      <table>
+        <tr><td style="color:#64748b">Kode Booking</td><td style="text-align:right"><strong id="pCode"></strong></td></tr>
+        <tr><td style="color:#64748b">Paket</td><td style="text-align:right" id="pPkg"></td></tr>
+        <tr><td style="color:#64748b">Tanggal</td><td style="text-align:right" id="pDate"></td></tr>
+        <tr><td style="color:#64748b">Lokasi</td><td style="text-align:right" id="pLoc"></td></tr>
+        <tr><td><strong>Total Bayar</strong></td><td style="text-align:right"><strong class="price" style="margin:0" id="pTotal"></strong></td></tr>
+      </table>
+      <div style="display:flex;gap:10px;margin-top:20px">
+        <button class="btn btn-dark" style="flex:1" onclick="pay(0.5)">Bayar DP 50%</button>
+        <button class="btn btn-gold" style="flex:1" onclick="pay(1)">Bayar Penuh</button>
+      </div>
+      <div class="confirm-contact">
+        <h4>Konfirmasi & Hubungi Kami</h4>
+        <p>Setelah melakukan booking atau pembayaran, silakan hubungi Essential Photobooth untuk konfirmasi pesanan melalui WhatsApp. Anda juga dapat melihat informasi dan portofolio kami di media sosial.</p>
+        <div class="contact-links">
+          <a class="contact-link contact-wa" href="https://wa.me/6281218183144" target="_blank" rel="noopener noreferrer">☏ WhatsApp · 0812-1818-3144</a>
+          <a class="contact-link contact-ig" href="https://www.instagram.com/essential_photobooth?fqnt=Z3czbWlweWhra3Bs" target="_blank" rel="noopener noreferrer">◎ Instagram</a>
+          <a class="contact-link contact-tt" href="https://www.tiktok.com/@essentialphotobooth?_r=1&_t=ZS-9BhYuUALy8S" target="_blank" rel="noopener noreferrer">♪ TikTok</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MY BOOKINGS ================= -->
+<section id="page-mybookings" class="page">
+  <div class="wrap" style="max-width:920px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+      <h2 class="serif" style="text-align:left;margin:0">Pesanan Saya</h2>
+      <button class="btn btn-gold btn-sm" onclick="go('packages')">+ Booking Baru</button>
+    </div>
+    <div id="mbList"></div>
+  </div>
+</section>
+
+<!-- ================= ADMIN ================= -->
+<section id="page-admin" class="page">
+  <div class="wrap" style="max-width:1000px">
+    <!-- LOGIN -->
+    <div id="admLogin" class="admin-login-shell">
+      <div class="admin-topline"><span class="online-dot"></span> AREA KHUSUS ADMIN <span style="margin-left:auto">Essential Photobooth</span></div>
+      <div class="admin-login-card">
+        <div class="admin-brand-mark">✦</div>
+        <h3 class="admin-login-title">Selamat Datang</h3>
+        <p class="admin-login-desc">Masuk ke panel administrator untuk mengelola booking, paket layanan, dan jadwal Essential Photobooth.</p>
+        <p style="text-align:center;color:#94a3b8;font-size:.75rem;margin:-12px 0 18px">Akun demo: <b>admin</b> · Password: <b>admin123</b></p>
+        <div id="adminLoginError" class="admin-login-error" role="alert" aria-live="polite"></div>
+        <form id="adminLoginForm" autocomplete="on">
+          <div class="field">
+            <label for="aUser">Username Admin</label>
+            <div class="admin-input-wrap">
+              <span class="admin-input-icon">♙</span>
+              <input id="aUser" name="username" autocomplete="username" placeholder="Masukkan username" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="aPass">Password</label>
+            <div class="admin-input-wrap">
+              <span class="admin-input-icon">▣</span>
+              <input id="aPass" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
+              <button class="admin-eye" type="button" id="toggleAdminPassword" onclick="toggleAdminPassword()" aria-label="Tampilkan password" title="Tampilkan/sembunyikan password">◉</button>
+            </div>
+          </div>
+          <button class="btn btn-gold admin-login-submit" id="adminLoginButton" type="button" onclick="admLogin()">Masuk ke Dashboard <span aria-hidden="true">→</span></button>
+        </form>
+        <div id="adminLockNote" class="admin-lock-note"></div>
+        <div class="admin-login-help"><span>🔒</span> Akses terbatas · Pastikan akun Anda aman</div>
+      </div>
+    </div>
+    <!-- PANEL -->
+    <div id="admPanel" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+        <h2 class="serif" style="text-align:left;margin:0">Dashboard Admin</h2>
+        <div class="tabs">
+          <div class="tab on" data-t="dash" onclick="admTab('dash',this)">Dashboard</div>
+          <div class="tab" data-t="book" onclick="admTab('book',this)">Booking</div>
+          <div class="tab" data-t="pkg" onclick="admTab('pkg',this)">Paket</div>
+          <div class="tab" data-t="block" onclick="admTab('block',this)">Blokir Tanggal</div>
+          <div class="tab" onclick="resetDemo()">🔄 Reset Demo</div>
+          <div class="tab" onclick="admLogout()">Keluar</div>
+        </div>
+      </div>
+      <div id="adm-dash" class="adm-t"></div>
+      <div id="adm-book" class="adm-t" style="display:none"></div>
+      <div id="adm-pkg" class="adm-t" style="display:none"></div>
+      <div id="adm-block" class="adm-t" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Essential Photobooth — Abadikan Momen Berharga Anda · Demo interaktif (data tersimpan di browser)
+  <div class="footer-contact">
+    <a href="https://wa.me/6281218183144" target="_blank" rel="noopener noreferrer">WhatsApp: 0812-1818-3144</a>
+    <a href="https://www.instagram.com/essential_photobooth?fqnt=Z3czbWlweWhra3Bs" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://www.tiktok.com/@essentialphotobooth?_r=1&_t=ZS-9BhYuUALy8S" target="_blank" rel="noopener noreferrer">TikTok</a>
+  </div>
+</footer>
+<div id="toast"></div>
+<div class="modal" id="modal"><div class="box" id="modalBody"></div></div>
+
+<script>
+/* ============ DATA & STORAGE ============ */
+const KEY='ep_demo_v2';
+// Storage aman: aplikasi tetap bisa berjalan jika browser membatasi LocalStorage/SessionStorage.
+const safeStorage={
+  get(store,key){try{return window[store].getItem(key);}catch(e){return null;}},
+  set(store,key,value){try{window[store].setItem(key,value);return true;}catch(e){return false;}},
+  remove(store,key){try{window[store].removeItem(key);}catch(e){}}
+};
+const todayStr=()=>new Date().toISOString().slice(0,10);
+function seed(){
+  const t=new Date(); t.setDate(t.getDate()+5);
+  const t2=new Date(); t2.setDate(t2.getDate()+12);
+  const t3=new Date(); t3.setDate(t3.getDate()+7);
+  return {
+    packages:[
+      {id:1,cat:'Photobooth 2R',name:'Unlimited 5 Jam',price:1600000,oldPrice:2100000,duration:'5 Jam',features:['Unlimited Print','Free Custom Desain','Free Fun Properti','Professional Crew'],active:true},
+      {id:2,cat:'Photobooth 2R',name:'Unlimited 8 Jam',price:1750000,oldPrice:2250000,duration:'8 Jam',features:['Unlimited Print','Free Custom Desain','Free Fun Properti','Professional Crew'],active:true},
+      {id:3,cat:'Photobooth 2R',name:'Unlimited 10 Jam',price:1900000,oldPrice:2400000,duration:'10 Jam',features:['Unlimited Print','Free Custom Desain','Free Fun Properti','Professional Crew'],active:true},
+      {id:4,cat:'Photobooth 4R',name:'Unlimited 5 Jam',price:1700000,oldPrice:2200000,duration:'5 Jam',features:['Unlimited Print','Free Custom Desain','Free Fun Properti','Professional Crew'],active:true},
+      {id:5,cat:'Photobooth 4R',name:'Unlimited 8 Jam',price:1850000,oldPrice:2350000,duration:'8 Jam',features:['Unlimited Print','Free Custom Desain','Free Fun Properti','Professional Crew'],active:true},
+      {id:6,cat:'Photobooth 4R',name:'Unlimited 10 Jam',price:2000000,oldPrice:2500000,duration:'10 Jam',features:['Unlimited Print','Free Custom Desain','Free Fun Properti','Professional Crew'],active:true},
+      {id:7,cat:'Videobooth Spin 360',name:'Unlimited 2 Jam',price:1350000,oldPrice:2000000,duration:'2 Jam',features:['Unlimited Take Video 360','Free Custom Desain','Free Fun Properti','Professional Crew'],active:true},
+      {id:8,cat:'Videobooth Spin 360',name:'Unlimited 3 Jam',price:1850000,oldPrice:2700000,duration:'3 Jam',features:['Unlimited Take Video 360','Free Custom Desain','Free Fun Properti','Professional Crew'],active:true},
+      {id:9,cat:'Videobooth Spin 360',name:'Unlimited 5 Jam',price:2350000,oldPrice:3500000,duration:'5 Jam',features:['Unlimited Take Video 360','Free Custom Desain','Free Fun Properti','Professional Crew'],active:true},
+    ],
+    bookings:[
+      {code:'EP-'+t3.toISOString().slice(0,10).replace(/-/g,'')+'-A1B2',name:'Budi Santoso',phone:'081298765432',pkgId:1,date:t3.toISOString().slice(0,10),time:'19:00',loc:'Balai Kartini, Jakarta',notes:'Tema rustic',status:'confirmed',total:1500000},
+      {code:'EP-'+t.toISOString().slice(0,10).replace(/-/g,'')+'-C3D4',name:'Siti Rahma',phone:'081377788899',pkgId:2,date:t.toISOString().slice(0,10),time:'17:00',loc:'Gedung Graha Cempaka',notes:'',status:'paid',total:2500000},
+      {code:'EP-'+t2.toISOString().slice(0,10).replace(/-/g,'')+'-E5F6',name:'Andi Wijaya',phone:'085711122233',pkgId:1,date:t2.toISOString().slice(0,10),time:'10:00',loc:'Villa Bukit Damai',notes:'Outdoor',status:'done',total:1500000},
+    ],
+    blocked:[{date:t3.toISOString().slice(0,10),note:'Acara internal perusahaan'}],
+    customer:{name:'',phone:''}
+  };
+}
+let DB;
+try{
+  DB=JSON.parse(safeStorage.get('localStorage',KEY))||seed();
+}catch(e){
+  DB=seed();
+}
+
+/* Pastikan katalog paket default tersedia.
+   Ini juga memperbaiki data browser lama yang memiliki packages kosong. */
+if(!Array.isArray(DB.packages)||DB.packages.length===0){
+  DB.packages=seed().packages;
+}
+if(!Array.isArray(DB.bookings)) DB.bookings=[];
+if(!Array.isArray(DB.blocked)) DB.blocked=[];
+if(!DB.customer) DB.customer={name:'',phone:''};
+
+function save(){ safeStorage.set('localStorage',KEY,JSON.stringify(DB)); }
+save();
+
+const STATUS={pending:'Menunggu Pembayaran',paid:'Dibayar · Menunggu Konfirmasi',confirmed:'Terjadwal',done:'Selesai',cancelled:'Dibatalkan'};
+const rp=n=>'Rp '+n.toLocaleString('id-ID');
+const pkg=id=>DB.packages.find(p=>p.id===id);
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(msg,type='ok'){const t=document.getElementById('toast');t.textContent=msg;t.className='show '+type;setTimeout(()=>t.className='',2600);}
+
+/* ============ ROUTER ============ */
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  window.scrollTo(0,0);
+  if(page==='packages')renderPkgs();
+  if(page==='mybookings')renderMyBookings();
+  if(page==='admin')renderAdmin();
+}
+
+/* ============ PACKAGES ============ */
+function renderPkgs(){
+  const cats=[...new Set(DB.packages.filter(p=>p.active).map(p=>p.cat))];
+  document.getElementById('pkgList').innerHTML=cats.map(c=>
+    `<h3 class="serif" style="grid-column:1/-1;text-align:left;margin:22px 0 0;font-size:1.2rem">📸 ${esc(c)}</h3>`+
+    DB.packages.filter(p=>p.active&&p.cat===c).map((p,i)=>`
+    <div class="card center pkg ${i===1?'pop':''}">
+      <span style="font-size:.68rem;letter-spacing:1.5px;color:#b91c1c;font-weight:700">UNLIMITED ${esc(String(p.duration).toUpperCase())}</span>
+      <h4 class="serif" style="margin-top:4px">${esc(p.name)}</h4>
+      <div class="price">${rp(p.price)}</div>
+      ${p.oldPrice?`<div class="dur" style="text-decoration:line-through;color:#dc2626">${rp(p.oldPrice)}</div>`:`<div class="dur">${esc(p.duration)}</div>`}
+      <ul>${p.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+      <button class="btn btn-gold" onclick="startBooking(${p.id})">Pilih Paket</button>
+    </div>`).join('')).join('');
+}
+let selPkg=1, selDate=null, calY=new Date().getFullYear(), calM=new Date().getMonth();
+function startBooking(pid){ selPkg=pid; selDate=null; go('booking'); renderBookingForm(); }
+
+function renderBookingForm(){
+  const bcats=[...new Set(DB.packages.filter(p=>p.active).map(p=>p.cat))];
+  document.getElementById('bPkg').innerHTML=bcats.map(c=>
+    `<optgroup label="${esc(c)}">`+DB.packages.filter(p=>p.active&&p.cat===c).map(p=>
+    `<option value="${p.id}" ${p.id===selPkg?'selected':''}>${esc(p.name)} — ${rp(p.price)} (${p.duration})</option>`).join('')+'</optgroup>').join('');
+  updTotal(); renderCal();
+  if(DB.customer.name){ document.getElementById('bName').value=DB.customer.name; document.getElementById('bPhone').value=DB.customer.phone; }
+}
+function updTotal(){ const p=pkg(+document.getElementById('bPkg').value); document.getElementById('bTotal').textContent=rp(p.price); }
+
+function dateBooked(ds){ return DB.bookings.some(b=>b.date===ds&&['paid','confirmed'].includes(b.status)); }
+function dateBlocked(ds){ return DB.blocked.some(b=>b.date===ds); }
+
+function renderCal(){
+  const first=new Date(calY,calM,1).getDay(), days=new Date(calY,calM+1,0).getDate();
+  const MN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  let h=`<div class="cal-head"><button class="btn btn-outline btn-sm" onclick="shiftCal(-1)">‹</button><strong>${MN[calM]} ${calY}</strong><button class="btn btn-outline btn-sm" onclick="shiftCal(1)">›</button></div>`;
+  h+='<div class="cal-grid">'+['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map(d=>`<div class="dow">${d}</div>`).join('');
+  for(let i=0;i<first;i++)h+='<div></div>';
+  for(let d=1;d<=days;d++){
+    const ds=`${calY}-${String(calM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const past=ds<todayStr(), full=past||dateBooked(ds)||dateBlocked(ds);
+    h+=`<button class="cal-day ${selDate===ds?'sel':''}" ${full?'disabled':''} onclick="pickDate('${ds}')" style="${full?'color:#dc2626;text-decoration:line-through;background:#fef2f2':''}">${d}</button>`;
+  }
+  document.getElementById('cal').innerHTML=h+'</div>';
+}
+function shiftCal(n){ calM+=n; if(calM<0){calM=11;calY--;} if(calM>11){calM=0;calY++;} renderCal(); }
+function pickDate(ds){ selDate=ds;
+  document.getElementById('calInfo').innerHTML=`Terpilih: <b>${ds}</b> ✓`;
+  document.getElementById('bSubmit').disabled=false; renderCal();
+}
+
+/* ============ BOOKING & PAYMENT ============ */
+let pendingBooking=null;
+function submitBooking(){
+  const name=document.getElementById('bName').value.trim(), phone=document.getElementById('bPhone').value.trim(),
+        loc=document.getElementById('bLoc').value.trim();
+  if(!name||!phone||!loc){ toast('Lengkapi nama, WhatsApp & lokasi dulu ya','err'); return; }
+  if(!selDate){ toast('Pilih tanggal acara dulu','err'); return; }
+  if(dateBooked(selDate)||dateBlocked(selDate)){ toast('Tanggal itu baru saja penuh, pilih tanggal lain','err'); renderCal(); return; }
+  const p=pkg(+document.getElementById('bPkg').value);
+  const code='EP-'+selDate.replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  pendingBooking={code,name,phone,pkgId:p.id,date:selDate,time:document.getElementById('bTime').value,loc,
+    notes:document.getElementById('bNotes').value.trim(),status:'pending',total:p.price};
+  DB.customer={name,phone}; save();
+  document.getElementById('pCode').textContent=code;
+  document.getElementById('pPkg').textContent=p.name;
+  document.getElementById('pDate').textContent=selDate+' · '+pendingBooking.time;
+  document.getElementById('pLoc').textContent=loc;
+  document.getElementById('pTotal').textContent=rp(p.price);
+  go('payment');
+}
+function pay(frac){
+  if(!pendingBooking)return;
+  const b=pendingBooking; b.status='paid'; b.paid=frac;
+  DB.bookings.unshift(b); save();
+  if(!DB.blocked.some(x=>x.date===b.date)) DB.blocked.push({date:b.date,note:'Booked '+b.code});
+  save();
+  toast(`Pembayaran ${frac===1?'penuh':'DP 50%'} berhasil — ${b.code} (simulasi)`);
+  pendingBooking=null; go('mybookings');
+}
+
+/* ============ MY BOOKINGS ============ */
+function renderMyBookings(){
+  const mine=DB.bookings.filter(b=>b.phone===DB.customer.phone||DB.customer.phone==='');
+  const list=document.getElementById('mbList');
+  if(!mine.length){ list.innerHTML=`<div class="card center" style="color:#64748b">Belum ada pesanan. <a style="color:var(--gold);cursor:pointer" onclick="go('packages')">Pilih paket sekarang →</a></div>`; return; }
+  list.innerHTML='<div class="card" style="padding:10px 18px"><table><thead><tr><th>Paket</th><th>Acara</th><th>Status</th><th>Total</th><th>Aksi</th></tr></thead><tbody>'+
+    mine.map(b=>`<tr>
+      <td><b>${esc(pkg(b.pkgId)?.name||'-')}</b><br><small style="color:#64748b">${b.code}</small></td>
+      <td>${b.date} · ${b.time}<br><small style="color:#64748b">📍 ${esc(b.loc)}</small></td>
+      <td><span class="badge b-${b.status}">${STATUS[b.status]}</span></td>
+      <td>${rp(b.total)}</td>
+      <td>${['pending','paid','confirmed'].includes(b.status)?`<button class="btn btn-danger btn-sm" onclick="custCancel('${b.code}')">Batalkan</button>`:b.status==='done'?'<span style="color:#10b981;font-size:.85rem">✓ Terima kasih!</span>':'—'}</td>
+    </tr>`).join('')+'</tbody></table></div>';
+}
+function custCancel(code){
+  const b=DB.bookings.find(x=>x.code===code); if(!b)return;
+  b.status='cancelled';
+  DB.blocked=DB.blocked.filter(x=>!(x.date===b.date&&x.note==='Booked '+b.code));
+  save(); toast('Booking '+code+' dibatalkan'); renderMyBookings();
+}
+
+/* ============ ADMIN ============ */
+let admOk=safeStorage.get('sessionStorage','ep_admin_session')==='active';
+let adminFailedAttempts=0;
+let adminLockUntil=0;
+
+function toggleAdminPassword(){
+  const input=document.getElementById('aPass');
+  const button=document.getElementById('toggleAdminPassword');
+  if(!input||!button)return;
+  const visible=input.type==='password';
+  input.type=visible?'text':'password';
+  button.setAttribute('aria-label',visible?'Sembunyikan password':'Tampilkan password');
+  button.title=visible?'Sembunyikan password':'Tampilkan password';
+  button.textContent=visible?'◎':'◉';
+}
+function showAdminLoginError(message){
+  const box=document.getElementById('adminLoginError');
+  if(!box)return;
+  box.textContent=message;
+  box.classList.add('show');
+}
+function clearAdminLoginError(){
+  const box=document.getElementById('adminLoginError');
+  if(box){box.textContent='';box.classList.remove('show');}
+}
+function updateAdminLockUI(){
+  const button=document.getElementById('adminLoginButton');
+  const note=document.getElementById('adminLockNote');
+  const remaining=Math.max(0,Math.ceil((adminLockUntil-Date.now())/1000));
+  if(button)button.disabled=remaining>0;
+  if(note){
+    note.style.display=remaining>0?'block':'none';
+    note.textContent=remaining>0?`Terlalu banyak percobaan. Coba lagi dalam ${remaining} detik.`:'';
+  }
+  return remaining;
+}
+function admLogin(){
+  const u=document.getElementById('aUser').value.trim();
+  const p=document.getElementById('aPass').value;
+  if(updateAdminLockUI()>0)return;
+  clearAdminLoginError();
+  if(!u||!p){
+    showAdminLoginError('Username dan password wajib diisi.');
+    return;
+  }
+  // Kredensial demo untuk prototipe. Pindahkan verifikasi ke backend sebelum dipakai online.
+  if(u==='admin'&&p==='admin123'){
+    admOk=true;
+    adminFailedAttempts=0;
+    safeStorage.set('sessionStorage','ep_admin_session','active');
+    document.getElementById('aPass').value='';
+    renderAdmin();
+    toast('Login berhasil. Selamat datang, Admin!');
+  }else{
+    adminFailedAttempts++;
+    const remaining=5-adminFailedAttempts;
+    if(adminFailedAttempts>=5){
+      adminLockUntil=Date.now()+30000;
+      adminFailedAttempts=0;
+      showAdminLoginError('Login dikunci sementara karena terlalu banyak percobaan gagal.');
+      updateAdminLockUI();
+      const timer=setInterval(()=>{
+        if(updateAdminLockUI()===0)clearInterval(timer);
+      },500);
+    }else{
+      showAdminLoginError(`Username atau password tidak sesuai. Sisa percobaan: ${remaining} kali.`);
+    }
+    document.getElementById('aPass').value='';
+    document.getElementById('aPass').focus();
+  }
+}
+// Dukungan tombol Enter pada form login.
+(function(){
+  const loginForm=document.getElementById('adminLoginForm');
+  if(loginForm){
+    loginForm.addEventListener('submit',function(e){
+      e.preventDefault();
+      admLogin();
+    });
+  }
+})();
+function admLogout(){
+  admOk=false;
+  safeStorage.remove('sessionStorage','ep_admin_session');
+  const user=document.getElementById('aUser');
+  const pass=document.getElementById('aPass');
+  if(user)user.value='';
+  if(pass)pass.value='';
+  renderAdmin();
+  toast('Anda telah keluar dari panel admin');
+}
+function renderAdmin(){
+  document.getElementById('admLogin').style.display=admOk?'none':'block';
+  document.getElementById('admPanel').style.display=admOk?'block':'none';
+  if(admOk){ admRenderDash(); admRenderBook(); admRenderPkg(); admRenderBlock(); }
+  else updateAdminLockUI();
+}
+function admTab(t,el){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on')); el.classList.add('on');
+  document.querySelectorAll('.adm-t').forEach(x=>x.style.display='none');
+  document.getElementById('adm-'+t).style.display='block';
+}
+function admRenderDash(){
+  const done=DB.bookings.filter(b=>b.status==='done');
+  const pend=DB.bookings.filter(b=>b.status==='pending').length;
+  const rev=done.reduce((s,b)=>s+b.total,0);
+  document.getElementById('adm-dash').innerHTML=`
+    <div class="stats">
+      <div class="stat"><small>Total Booking</small><h3>${DB.bookings.length}</h3></div>
+      <div class="stat"><small>Menunggu Konfirmasi</small><h3 style="color:#f59e0b">${pend}</h3></div>
+      <div class="stat"><small>Tanggal Terblokir</small><h3 style="color:#3b82f6">${DB.blocked.length}</h3></div>
+      <div class="stat"><small>Pendapatan (selesai)</small><h3 style="color:#10b981">${rp(rev)}</h3></div>
+    </div>
+    <div class="card"><h4 style="margin-bottom:12px">Booking Terbaru</h4>
+      <table><thead><tr><th>Kode</th><th>Pelanggan</th><th>Acara</th><th>Paket</th><th>Status</th></tr></thead><tbody>
+      ${DB.bookings.slice(0,6).map(b=>`<tr><td>${b.code}</td><td>${esc(b.name)}</td><td>${b.date} ${b.time}</td><td>${esc(pkg(b.pkgId)?.name)}</td><td><span class="badge b-${b.status}">${STATUS[b.status]}</span></td></tr>`).join('')}
+      </tbody></table></div>`;
+}
+function admRenderBook(){
+  document.getElementById('adm-book').innerHTML=`<div class="card" style="padding:12px 18px"><table>
+    <thead><tr><th>Kode</th><th>Pelanggan</th><th>Acara</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
+    ${DB.bookings.map(b=>`<tr>
+      <td>${b.code}<br><small style="color:#64748b">${esc(b.phone)}</small></td>
+      <td>${esc(b.name)}</td>
+      <td>${b.date} · ${b.time}<br><small style="color:#64748b">📍 ${esc(b.loc)}</small></td>
+      <td>${rp(b.total)}</td>
+      <td><span class="badge b-${b.status}">${STATUS[b.status]}</span></td>
+      <td style="white-space:nowrap">
+        ${b.status==='paid'?`<button class="btn btn-gold btn-sm" onclick="admStatus('${b.code}','confirmed')">Konfirmasi</button>`:''}
+        ${b.status==='confirmed'?`<button class="btn btn-dark btn-sm" onclick="admStatus('${b.code}','done')">Selesai</button>`:''}
+        ${['pending','paid','confirmed'].includes(b.status)?`<button class="btn btn-danger btn-sm" onclick="admStatus('${b.code}','cancelled')">Batal</button>`:''}
+      </td></tr>`).join('')}
+    </tbody></table></div>`;
+}
+function admStatus(code,st){
+  const b=DB.bookings.find(x=>x.code===code); if(!b)return;
+  b.status=st;
+  if(st==='cancelled') DB.blocked=DB.blocked.filter(x=>!(x.date===b.date&&x.note==='Booked '+b.code));
+  if(st==='confirmed'&&!DB.blocked.some(x=>x.date===b.date)) DB.blocked.push({date:b.date,note:'Booked '+b.code});
+  save(); toast(code+' → '+STATUS[st]); admRenderDash(); admRenderBook(); admRenderBlock();
+}
+function admRenderPkg(){
+  document.getElementById('adm-pkg').innerHTML=`
+    <div class="card" style="margin-bottom:18px"><h4 style="margin-bottom:12px">+ Tambah Paket</h4>
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px">
+        <input id="npName" placeholder="Nama paket"><input id="npPrice" type="number" placeholder="Harga">
+        <input id="npDur" placeholder="Durasi"><button class="btn btn-gold btn-sm" onclick="addPkg()">+ Tambah</button>
+      </div></div>
+    ${DB.packages.map(p=>`<div class="card" style="margin-bottom:12px;padding:16px 20px">
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr auto auto;gap:10px;align-items:center">
+        <input value="${esc(p.name)}" onchange="editPkg(${p.id},'name',this.value)">
+        <input type="number" value="${p.price}" onchange="editPkg(${p.id},'price',+this.value)">
+        <input value="${p.duration}" onchange="editPkg(${p.id},'duration',this.value)">
+        <label style="display:flex;gap:6px;align-items:center;font-size:.8rem;margin:0"><input type="checkbox" ${p.active?'checked':''} style="width:auto" onchange="editPkg(${p.id},'active',this.checked)">Aktif</label>
+        <button class="btn btn-danger btn-sm" onclick="delPkg(${p.id})">Hapus</button>
+      </div></div>`).join('')}`;
+}
+function addPkg(){ const n=document.getElementById('npName').value.trim(); if(!n)return;
+  DB.packages.push({id:Date.now(),name:n,price:+document.getElementById('npPrice').value||0,duration:document.getElementById('npDur').value||'-',cat:'Paket Tambahan',features:['Fasilitas menyesuaikan'],active:true});
+  save(); toast('Paket ditambahkan'); admRenderPkg(); renderPkgs(); }
+function editPkg(id,f,v){ pkg(id)[f]=v; save(); toast('Paket diperbarui'); renderPkgs(); }
+function delPkg(id){ DB.packages=DB.packages.filter(p=>p.id!==id); save(); admRenderPkg(); renderPkgs(); toast('Paket dihapus'); }
+function admRenderBlock(){
+  document.getElementById('adm-block').innerHTML=`
+    <div class="card" style="margin-bottom:18px"><h4 style="margin-bottom:12px">+ Blokir Tanggal</h4>
+      <div style="display:grid;grid-template-columns:1fr 2fr auto;gap:10px">
+        <input type="date" id="nbDate" min="${todayStr()}"><input id="nbNote" placeholder="Alasan (opsional)">
+        <button class="btn btn-gold btn-sm" onclick="addBlock()">Blokir</button></div></div>
+    <div class="card"><table><thead><tr><th>Tanggal</th><th>Alasan</th><th></th></tr></thead><tbody>
+      ${DB.blocked.length?DB.blocked.map((b,i)=>`<tr><td>${b.date}</td><td>${esc(b.note||'-')}</td>
+        <td style="text-align:right">${String(b.note||'').startsWith('Booked')?'':`<button class="btn btn-danger btn-sm" onclick="delBlock(${i})">Hapus</button>`}</td></tr>`).join(''):'<tr><td colspan="3" style="color:#64748b;text-align:center">Belum ada tanggal diblokir</td></tr>'}
+    </tbody></table></div>`;
+}
+function addBlock(){ const d=document.getElementById('nbDate').value; if(!d)return;
+  if(!DB.blocked.some(b=>b.date===d)) DB.blocked.push({date:d,note:document.getElementById('nbNote').value.trim()});
+  save(); toast('Tanggal '+d+' diblokir'); admRenderBlock(); admRenderDash(); }
+function delBlock(i){ DB.blocked.splice(i,1); save(); admRenderBlock(); admRenderDash(); toast('Blokir dihapus'); }
+function resetDemo(){ if(!confirm('Reset semua data demo ke awal?'))return; safeStorage.remove('localStorage',KEY); DB=seed(); save(); toast('Data demo direset'); admRenderDash(); admRenderBook(); admRenderPkg(); admRenderBlock(); renderPkgs(); }
+
+/* init */
+renderPkgs();
+</script>
+</body>
+</html>
